@@ -1,12 +1,13 @@
+from pathlib import Path
 import streamlit as st
 import pandas as pd
 import joblib
 
 st.set_page_config(page_title="Customer Churn Predictor", page_icon="📉", layout="centered")
-
 @st.cache_resource
 def load_model():
-    return joblib.load("churn_model.pkl")
+    model_path = Path(__file__).parent / "churn_model.pkl"
+    return joblib.load(model_path)
 
 model = load_model()
 
@@ -30,7 +31,6 @@ with st.form("churn_form"):
     submitted = st.form_submit_button("Predict Churn", type="primary", use_container_width=True)
 
 if submitted:
-    # Map plan_type to numbers (make sure this matches your training encoding)
     plan_map = {"Basic": 0, "Premium": 1, "Standard": 2}
 
     input_data = pd.DataFrame({
